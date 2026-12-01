@@ -60,9 +60,16 @@ export const RAM_GROUPS = [
 ];
 
 const INTEL_GENERATIONS = ["5th", "6th", "7th", "8th", "9th", "10th", "11th", "12th", "13th"];
+const RYZEN_GENERATIONS = ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th"];
 
 function intelGenerations(tier) {
   return INTEL_GENERATIONS.map((gen) => `Intel ${tier} ${gen} Gen`);
+}
+
+function ryzenGenerations(tier, firstGen = "1st") {
+  return RYZEN_GENERATIONS.slice(RYZEN_GENERATIONS.indexOf(firstGen)).map(
+    (gen) => `AMD Ryzen ${tier} ${gen} Gen`,
+  );
 }
 
 export const PROCESSOR_GROUPS = [
@@ -79,16 +86,11 @@ export const PROCESSOR_GROUPS = [
     options: ["Intel Core Ultra 5", "Intel Core Ultra 7", "Intel Core Ultra 9"],
   },
   { label: "Intel Workstation", options: ["Intel Xeon"] },
-  {
-    label: "AMD Ryzen",
-    options: [
-      "AMD Ryzen 3",
-      "AMD Ryzen 5",
-      "AMD Ryzen 7",
-      "AMD Ryzen 9",
-      "AMD Ryzen Threadripper",
-    ],
-  },
+  { label: "AMD Ryzen 3", options: ryzenGenerations("3") },
+  { label: "AMD Ryzen 5", options: ryzenGenerations("5") },
+  { label: "AMD Ryzen 7", options: ryzenGenerations("7") },
+  { label: "AMD Ryzen 9", options: ryzenGenerations("9", "3rd") },
+  { label: "AMD Workstation", options: ["AMD Ryzen Threadripper"] },
 ];
 
 export const STORAGE_GROUPS = [
