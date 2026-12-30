@@ -3,6 +3,8 @@ export const CATEGORY_OPTIONS = [
   "Laptop",
   "Workstation",
   "Computers",
+  "CPU",
+  "All in One PC",
   "Monitor",
   "TV",
   "CCTV",
@@ -21,6 +23,8 @@ const CATEGORIES_WITH_SPECS = [
   "Laptop",
   "Workstation",
   "Computers",
+  "CPU",
+  "All in One PC",
 ];
 
 export function categoryHasSpecs(category) {
